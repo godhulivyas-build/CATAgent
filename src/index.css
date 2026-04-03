@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --color-optima-50: #eff6ff;
+  --color-optima-100: #dbeafe;
+  --color-optima-500: #3b82f6;
+  --color-optima-600: #2563eb;
+  --color-optima-700: #1d4ed8;
+  --color-optima-900: #1e3a8a;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 40%);
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+}
