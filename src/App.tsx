@@ -3,7 +3,7 @@ import { Dashboard } from './components/Dashboard'
 import { Onboarding } from './components/Onboarding'
 import { TestFlow } from './components/TestFlow'
 import { VoiceAssistant } from './components/VoiceAssistant'
-import { loadState, touchActivity } from './lib/storage'
+import { clearProfile, loadState, touchActivity } from './lib/storage'
 
 function yesterdayKey(): string {
   const d = new Date()
@@ -19,7 +19,7 @@ export default function App() {
   const profile = state.profile
   const needsOnboarding = !profile?.onboardingComplete
 
-  const [view, setView] = useState<'dashboard' | 'test'>('dashboard')
+  const [view, setView] = useState<'dashboard' | 'setup' | 'test'>('dashboard')
   const [voiceOpen, setVoiceOpen] = useState(false)
 
   const missedYesterday = useMemo(() => {
@@ -32,9 +32,24 @@ export default function App() {
   if (needsOnboarding) {
     return (
       <Onboarding
+        mode="initial"
         onDone={() => {
           refresh()
         }}
+      />
+    )
+  }
+
+  if (view === 'setup') {
+    return (
+      <Onboarding
+        mode="edit"
+        existingProfile={profile}
+        onDone={() => {
+          refresh()
+          setView('dashboard')
+        }}
+        onBackToDashboard={() => setView('dashboard')}
       />
     )
   }
@@ -52,6 +67,17 @@ export default function App() {
     <>
       <Dashboard
         profile={profile!}
+        onOpenSetup={() => setView('setup')}
+        onSignOut={() => {
+          if (
+            typeof window !== 'undefined' &&
+            window.confirm('Sign out and return to the welcome screen? Your local progress stays on this device.')
+          ) {
+            clearProfile()
+            refresh()
+            setView('dashboard')
+          }
+        }}
         onStartTest={() => setView('test')}
         onOpenVoice={() => {
           touchActivity()

@@ -31,14 +31,23 @@ export function VoiceAssistant({ open, onClose, profile, missedYesterday }: Prop
       aria-labelledby="voice-title"
     >
       <div className="max-h-[85dvh] w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-          <h2 id="voice-title" className="text-sm font-semibold text-slate-900">
-            Prep assistant
-          </h2>
+        <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-optima-700 hover:bg-optima-50"
+            >
+              ← Back
+            </button>
+            <h2 id="voice-title" className="truncate text-sm font-semibold text-slate-900">
+              Prep assistant
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            className="shrink-0 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
             aria-label="Close"
           >
             ✕

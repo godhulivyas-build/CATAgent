@@ -1,17 +1,32 @@
-import { useState } from 'react'
-import type { PrepLevel } from '../types'
+import { useEffect, useState } from 'react'
+import type { PrepLevel, UserProfile } from '../types'
 import { updateProfile } from '../lib/storage'
 
 type Props = {
+  mode: 'initial' | 'edit'
+  existingProfile?: UserProfile | null
   onDone: () => void
+  onBackToDashboard?: () => void
 }
 
-export function Onboarding({ onDone }: Props) {
+export function Onboarding({ mode, existingProfile, onDone, onBackToDashboard }: Props) {
   const nextYear = new Date().getFullYear() + 1
   const [targetYear, setTargetYear] = useState(nextYear)
   const [dailyMinutes, setDailyMinutes] = useState(120)
   const [level, setLevel] = useState<PrepLevel>('intermediate')
   const [working, setWorking] = useState(false)
+
+  useEffect(() => {
+    if (!existingProfile) return
+    setTargetYear(existingProfile.targetYear)
+    setDailyMinutes(
+      existingProfile.workingProfessional
+        ? Math.min(existingProfile.dailyMinutes, 60)
+        : existingProfile.dailyMinutes,
+    )
+    setLevel(existingProfile.level)
+    setWorking(existingProfile.workingProfessional)
+  }, [existingProfile])
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -26,15 +41,31 @@ export function Onboarding({ onDone }: Props) {
     onDone()
   }
 
+  const showBack = mode === 'edit' && onBackToDashboard
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-4 py-8">
+      {showBack && (
+        <div className="mb-4 text-left">
+          <button
+            type="button"
+            onClick={onBackToDashboard}
+            className="text-sm font-medium text-optima-700 hover:underline"
+          >
+            ← Back to Command Center
+          </button>
+        </div>
+      )}
+
       <div className="mb-2 text-center">
         <p className="text-sm font-semibold text-optima-600">Optima Learn</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Your prep assistant
+          {mode === 'edit' ? 'Profile & setup' : 'Your prep assistant'}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          We’ll shape your dashboard and auto-track your rhythm—minimal checkboxes.
+          {mode === 'edit'
+            ? 'Update your targets and schedule assumptions—changes apply to your dashboard immediately.'
+            : 'We’ll shape your dashboard and auto-track your rhythm—minimal checkboxes.'}
         </p>
       </div>
 
@@ -123,7 +154,7 @@ export function Onboarding({ onDone }: Props) {
           type="submit"
           className="w-full rounded-xl bg-optima-600 py-3 text-sm font-semibold text-white shadow-md shadow-optima-600/25 transition hover:bg-optima-700"
         >
-          Open my Command Center
+          {mode === 'edit' ? 'Save & return' : 'Open my Command Center'}
         </button>
       </form>
     </div>

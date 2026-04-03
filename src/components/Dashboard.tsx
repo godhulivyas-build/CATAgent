@@ -13,12 +13,14 @@ import { daysSince, startOfWeekMonday, todayKey, weekLabels } from '../lib/dates
 
 type Props = {
   profile: UserProfile
+  onOpenSetup: () => void
+  onSignOut: () => void
   onStartTest: () => void
   onOpenVoice: () => void
   reloadKey: number
 }
 
-export function Dashboard({ profile, onStartTest, onOpenVoice, reloadKey }: Props) {
+export function Dashboard({ profile, onOpenSetup, onSignOut, onStartTest, onOpenVoice, reloadKey }: Props) {
   const [, setTick] = useState(0)
   const rerender = useCallback(() => setTick((x) => x + 1), [])
 
@@ -103,6 +105,28 @@ export function Dashboard({ profile, onStartTest, onOpenVoice, reloadKey }: Prop
 
   return (
     <div className="mx-auto max-w-lg px-4 pb-28 pt-6">
+      <nav className="mb-4 flex flex-wrap items-center gap-2 text-left text-sm">
+        <button
+          type="button"
+          onClick={() => {
+            touchActivity()
+            onOpenSetup()
+          }}
+          className="rounded-lg font-medium text-optima-700 hover:underline"
+        >
+          ← Profile & setup
+        </button>
+        <span className="text-slate-300" aria-hidden>
+          ·
+        </span>
+        <button
+          type="button"
+          onClick={onSignOut}
+          className="rounded-lg font-medium text-slate-500 hover:text-slate-800 hover:underline"
+        >
+          Sign out
+        </button>
+      </nav>
       <header className="text-left">
         <p className="text-xs font-semibold uppercase tracking-wider text-optima-600">
           Optima Learn

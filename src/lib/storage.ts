@@ -119,3 +119,12 @@ export function setRecoveryAcknowledged(flag: boolean): void {
     saveState(cur)
   }
 }
+
+/** Return to the welcome / setup screen (no account — local-only). */
+export function clearProfile(): void {
+  const cur = loadState()
+  saveState({
+    ...cur,
+    profile: null,
+  })
+}

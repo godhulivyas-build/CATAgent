@@ -111,6 +111,13 @@ export function TestFlow({ onBack, onFinish }: Props) {
   if (step === 'upload' && result) {
     return (
       <div className="mx-auto max-w-lg space-y-4 px-4 py-6">
+        <button
+          type="button"
+          onClick={onBack}
+          className="text-sm font-medium text-optima-700 hover:underline"
+        >
+          ← Back to Command Center
+        </button>
         <h1 className="text-xl font-bold text-slate-900">Handwritten upload</h1>
         <p className="text-sm text-slate-600 snap-center">
           Snap rough work for your records. Analysis below is simulated for the demo.
@@ -125,7 +132,7 @@ export function TestFlow({ onBack, onFinish }: Props) {
             {uploadMsg}
           </p>
         )}
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <button
             type="button"
             onClick={() => {
@@ -149,7 +156,7 @@ export function TestFlow({ onBack, onFinish }: Props) {
           onClick={onBack}
           className="text-sm font-medium text-optima-700 hover:underline"
         >
-          ← Exit
+          ← Back
         </button>
         <span className="text-xs font-medium text-slate-500">
           Q {idx + 1} / {QUESTIONS.length}
